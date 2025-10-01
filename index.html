@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- إضافة مكتبة أيقونات FontAwesome -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #b19cd9, #87ceeb);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .container {
+            text-align: center; /* مركز النص */
+            padding: 20px;
+            background: linear-gradient(to bottom, #9370db, #4682b4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 900px;
+            position: relative;
+            transition: text-align 0.3s ease;
+        }
+
+        .title {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .welcome-image {
+            width: 150px;
+            height: auto;
+            margin: 10px 20px 20px 0;
+            float: left;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            clear: both;
+        }
+
+        .button {
+            background: #ffffff;
+            border: 2px solid #9370db;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #4682b4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            width: 70%;
+            max-width: 300px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #9370db;
+            color: white;
+        }
+
+        /* إضافة الأيقونات */
+        .toggle-icons {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .toggle-icons i {
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .toggle-icons i:hover {
+            color: #9370db;
+        }
+
+        /* أوضاع Dark Mode */
+        .dark-mode {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .container {
+            background: linear-gradient(to bottom, #4b0082, #000080);
+        }
+
+        /* تأثير محاذاة النص */
+        .ltr-text {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .rtl-text {
+            text-align: right;
+            direction: rtl;
+        }
+    </style>
+</head>
+<body lang="ar">
+    <!-- أيقونات التبديل -->
+    <div class="toggle-icons">
+        <i class="fas fa-moon" onclick="toggleDarkMode()"></i> <!-- أيقونة الوضع الليلي -->
+        <i class="fas fa-sun" onclick="toggleLightMode()"></i> <!-- أيقونة الوضع العادي -->
+        <i class="fas fa-language" onclick="toggleLanguage()"></i> <!-- أيقونة تغيير اللغة -->
+    </div>
+
+    <div class="container">
+        <img src="asse/img/bake.PNG" alt="ترحيب للصم والبكم" class="welcome-image">
+        <div class="title" id="title">مرحبًا بك في عالم لغة الإشارة</div>
+        <p class="description" id="description">
+            !هذا الموقع مصمم لمساعدة الصم والبكم على التواصل بسهولة باستخدام لغة الإشارة.
+            
+            ابدأ بالتعلم أو الترجمة الآن
+        </p>
+        <div class="buttons">
+            <a href="page2.html" class="button" id="btnStartTranslation">ابدأ الترجمة</a>
+            <a href="info.html" class="button" id="btnLearnSignLanguage">تعلم لغة الإشارة</a>
+            <a href="qwiz.html" class="button" id="btnTestKnowledge">اختبر معرفتك</a>
+        </div>
+    </div>
+
+    <script>
+        // تغيير اللغة بين العربية والإنجليزية
+        function toggleLanguage() {
+            const title = document.getElementById('title');
+            const description = document.getElementById('description');
+            const btnStartTranslation = document.getElementById('btnStartTranslation');
+            const btnLearnSignLanguage = document.getElementById('btnLearnSignLanguage');
+            const btnTestKnowledge = document.getElementById('btnTestKnowledge');
+            const container = document.querySelector('.container');
+
+            if (document.body.lang === "ar") {
+                document.body.lang = "en";
+                title.innerHTML = "Welcome to the World of Sign Language";
+                description.innerHTML = "This website is designed to help the deaf and mute communicate easily using sign language. Start learning or translating now!";
+                btnStartTranslation.innerHTML = "Start Translation";
+                btnLearnSignLanguage.innerHTML = "Learn Sign Language";
+                btnTestKnowledge.innerHTML = "Test Your Knowledge";
+                container.classList.remove('rtl-text');
+                container.classList.add('ltr-text');
+                description.classList.remove('rtl-text');
+                description.classList.add('ltr-text');
+            } else {
+                document.body.lang = "ar";
+                title.innerHTML = "مرحبًا بك في عالم لغة الإشارة";
+                description.innerHTML = "هذا الموقع مصمم لمساعدة الصم والبكم على التواصل بسهولة باستخدام لغة الإشارة. ابدأ بالتعلم أو الترجمة الآن!";
+                btnStartTranslation.innerHTML = "ابدأ الترجمة";
+                btnLearnSignLanguage.innerHTML = "تعلم لغة الإشارة";
+                btnTestKnowledge.innerHTML = "اختبر معرفتك";
+                container.classList.remove('ltr-text');
+                container.classList.add('rtl-text');
+                description.classList.remove('ltr-text');
+                description.classList.add('rtl-text');
+            }
+        }
+
+        // تفعيل الوضع الليلي
+        function toggleDarkMode() {
+            document.body.classList.add('dark-mode');
+        }
+
+        // تفعيل الوضع العادي
+        function toggleLightMode() {
+            document.body.classList.remove('dark-mode');
+        }
+    </script>
+</body>
+</html>

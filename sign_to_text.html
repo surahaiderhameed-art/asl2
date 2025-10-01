@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة مفاتيح لغة الإشارة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #b19cd9, #87ceeb);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #9370db, #4682b4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            justify-items: center;
+            align-items: center;
+        }
+        .keyboard img {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .keyboard img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .button {
+            background: #ffffff;
+            border: 2px solid #9370db;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #4682b4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .button:hover {
+            background: #9370db;
+            color: white;
+        }
+        .button img {
+            width: 24px;
+            height: 24px;
+        }
+        .toggle-icons {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 15px;
+        }
+        .toggle-icons i {
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+        .toggle-icons i:hover {
+            color: #9370db;
+        }
+        /* أوضاع Dark Mode */
+        .dark-mode {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .container {
+            background: linear-gradient(to bottom, #4b0082, #000080);
+        }
+
+        .dark-mode .keyboard img {
+            border-color: #fff;
+        }
+
+        .dark-mode .language-toggle i {
+            color: #fff;
+        }
+
+        .dark-mode .language-toggle i:hover {
+            color: #9370db;
+        }
+
+        .dark-mode .toggle-icons i {
+            color: #fff;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+        .language-toggle:hover {
+            color: #9370db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="output" id="outputText">النص الناتج:</div>
+        <div class="keyboard" id="keyboard"></div>
+        <div class="buttons">
+            <button class="button" onclick="removeLastCharacter()">
+                <img src="asse/img/delete.png" alt="مسح">
+            </button>
+            <button class="button" onclick="addSpace()">
+                <img src="asse/img/masa.png" alt="مسافة">
+            </button>
+        </div>
+        <div class="toggle-icons">
+            <i class="fas fa-moon" onclick="toggleDarkMode()"></i>
+            <i class="fas fa-sun" onclick="toggleDarkMode()"></i>
+        </div>
+        <div class="language-toggle" onclick="toggleLanguage()">
+            <i class="fas fa-language"></i>
+        </div>
+    </div>
+
+    <script>
+        let language = 'ar';
+
+        const arabicAlphabet = ['ا', 'ئ', 'ؤ', 'ء', 'أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
+        const englishAlphabet = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+
+        function addCharacter(char) {
+            const outputText = document.getElementById("outputText");
+            outputText.textContent += char;
+        }
+
+        function removeLastCharacter() {
+            const outputText = document.getElementById("outputText");
+            outputText.textContent = outputText.textContent.slice(0, -1);
+        }
+
+        function addSpace() {
+            const outputText = document.getElementById("outputText");
+            outputText.textContent += ' ';
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+
+            // تعديل الأيقونات بناءً على الوضع الحالي
+            const moonIcon = document.querySelector(".fa-moon");
+            const sunIcon = document.querySelector(".fa-sun");
+
+            if (document.body.classList.contains("dark-mode")) {
+                moonIcon.style.display = "none";
+                sunIcon.style.display = "inline-block";
+            } else {
+                sunIcon.style.display = "none";
+                moonIcon.style.display = "inline-block";
+            }
+        }
+
+        function toggleLanguage() {
+            language = language === 'ar' ? 'en' : 'ar';
+            loadKeyboard();
+            updateOutputText();
+        }
+
+        function updateOutputText() {
+            const outputText = document.getElementById("outputText");
+            if (language === 'ar') {
+                outputText.textContent = 'النص الناتج:';
+            } else {
+                outputText.textContent = 'Output text:';
+            }
+        }
+
+        function loadKeyboard() {
+            const keyboard = document.getElementById("keyboard");
+            keyboard.innerHTML = '';
+
+            const alphabet = language === 'ar' ? arabicAlphabet : englishAlphabet;
+
+            alphabet.forEach(letter => {
+                const imgSrc = language === 'ar' 
+                    ? `asse/img/signs/${letter}.png` 
+                    : `asse/img/eng/${letter}.png`;
+                const img = document.createElement("img");
+                img.src = imgSrc;
+                img.alt = letter;
+                img.onclick = () => addCharacter(letter);
+                keyboard.appendChild(img);
+            });
+        }
+
+        loadKeyboard();
+    </script>
+</body>
+</html>

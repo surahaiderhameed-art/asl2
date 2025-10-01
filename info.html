@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات عن لغة الإشارة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- رابط مكتبة Font Awesome -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #b19cd9, #87ceeb);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #9370db, #4682b4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 60%;
+            max-width: 800px;
+            position: relative;
+        }
+        .title {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        .content {
+            font-size: 18px;
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .images-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .image-box {
+            text-align: center;
+            width: 45%;
+            background-color: transparent; /* الخلفية تكون شفافة */
+        }
+        .image-box img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .image-box p {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+        .back-button {
+            margin-top: 20px;
+            background: #ffffff;
+            border: 2px solid #9370db;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #4682b4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .back-button:hover {
+            background: #9370db;
+            color: white;
+        }
+
+        /* إضافة الأيقونات */
+        .toggle-icons {
+            position: fixed; /* جعل الأيقونات ثابتة */
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000; /* التأكد من ظهور الأيقونات فوق المحتوى */
+        }
+
+        .toggle-icons i {
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .toggle-icons i:hover {
+            color: #9370db;
+        }
+
+        /* أوضاع Dark Mode */
+        .dark-mode {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .container {
+            background: linear-gradient(to bottom, #4b0082, #000080);
+        }
+
+        /* التأثيرات في الوضع المظلم */
+        .dark-mode .image-box img {
+            filter: invert(100%) grayscale(100%) brightness(200%);
+        }
+
+        /* تأثير محاذاة النص */
+        .ltr-text {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .rtl-text {
+            text-align: right;
+            direction: rtl;
+        }
+    </style>
+</head>
+<body lang="ar">
+    <!-- أيقونات التبديل -->
+    <div class="toggle-icons">
+        <i class="fas fa-moon" onclick="toggleDarkMode()"></i> <!-- أيقونة الوضع الليلي -->
+        <i class="fas fa-sun" onclick="toggleLightMode()"></i> <!-- أيقونة الوضع العادي -->
+        <i class="fas fa-language" onclick="toggleLanguage()"></i> <!-- أيقونة تغيير اللغة -->
+    </div>
+
+    <div class="container" id="content-container">
+        <div class="title" id="title">معلومات عن لغة الإشارة</div>
+        <div class="content rtl-text" id="content">
+            لغة الإشارة هي وسيلة تواصل تعتمد على الإيماءات والحركات للتعبير عن الكلمات والمعاني. 
+            تُستخدم بشكل رئيسي من قبل الأشخاص الصم والبكم للتواصل مع الآخرين. 
+            تتميز لغة الإشارة بوجود قواعد ومفردات تختلف من منطقة إلى أخرى. 
+            وهي لغة غنية بالتعبير ويمكن تعلمها من خلال الكورسات والفيديوهات التعليمية.
+        </div>
+        <div class="images-container">
+            <!-- الصورة الأولى -->
+            <div class="image-box">
+                <img src="asse/img/IMG_4591.PNG" alt="كورس لغة الإشارة">
+                <p id="image1-caption">كورس لغة الإشارة</p>
+            </div>
+            <!-- الصورة الثانية -->
+            <div class="image-box">
+                <img src="asse/img/IMG_4589.PNG" alt="حروف لغة الإشارة">
+                <p id="image2-caption">حروف لغة الإشارة</p>
+            </div>
+        </div>
+        <a href="index.html" class="back-button" id="back-button">رجوع إلى البداية</a>
+    </div>
+
+    <script>
+        // إضافة وظيفة تفعيل الوضع المظلم
+        function toggleDarkMode() {
+            document.body.classList.add('dark-mode');
+        }
+
+        // إضافة وظيفة تفعيل الوضع العادي
+        function toggleLightMode() {
+            document.body.classList.remove('dark-mode');
+        }
+
+        // إضافة وظيفة تغيير اللغة
+        function toggleLanguage() {
+            const isArabic = document.documentElement.lang === 'ar';
+            
+            // تغيير اللغة بين العربية والإنجليزية
+            if (isArabic) {
+                document.documentElement.lang = 'en';
+                document.getElementById('title').textContent = 'Information About Sign Language';
+                document.getElementById('content').textContent = 'Sign language is a form of communication that relies on gestures and movements to express words and meanings. It is primarily used by deaf and mute people to communicate with others. Sign language features rules and vocabulary that vary from region to region. It is a rich language and can be learned through courses and educational videos.';
+                document.getElementById('image1-caption').textContent = 'Sign Language Course';
+                document.getElementById('image2-caption').textContent = 'Sign Language Alphabet';
+                document.getElementById('back-button').textContent = 'Back to Start';  // تغيير النص في الزر
+                document.querySelector('.rtl-text').classList.remove('rtl-text');
+                document.querySelector('.ltr-text').classList.add('ltr-text');
+            } else {
+                document.documentElement.lang = 'ar';
+                document.getElementById('title').textContent = 'معلومات عن لغة الإشارة';
+                document.getElementById('content').textContent = 'لغة الإشارة هي وسيلة تواصل تعتمد على الإيماءات والحركات للتعبير عن الكلمات والمعاني. تُستخدم بشكل رئيسي من قبل الأشخاص الصم والبكم للتواصل مع الآخرين. تتميز لغة الإشارة بوجود قواعد ومفردات تختلف من منطقة إلى أخرى. وهي لغة غنية بالتعبير ويمكن تعلمها من خلال الكورسات والفيديوهات التعليمية.';
+                document.getElementById('image1-caption').textContent = 'كورس لغة الإشارة';
+                document.getElementById('image2-caption').textContent = 'حروف لغة الإشارة';
+                document.getElementById('back-button').textContent = 'رجوع إلى البداية';  // إعادة النص إلى العربية
+                document.querySelector('.ltr-text').classList.remove('ltr-text');
+                document.querySelector('.rtl-text').classList.add('rtl-text');
+            }
+        }
+    </script>
+</body>
+</html>

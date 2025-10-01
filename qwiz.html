@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حروف اللغة</title>
+    
+    <!-- إضافة مكتبة Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #b19cd9, #87ceeb);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .toggle-icons {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .toggle-icons i {
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .toggle-icons i:hover {
+            color: #9370db;
+        }
+
+        /* أوضاع Dark Mode */
+        .dark-mode {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .container {
+            background: linear-gradient(to bottom, #4b0082, #000080);
+        }
+
+        /* تأثير محاذاة النص */
+        .ltr-text {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .rtl-text {
+            text-align: right;
+            direction: rtl;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #9370db, #4682b4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .message {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .image {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .button {
+            background: #ffffff;
+            border: 2px solid #9370db;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #4682b4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #9370db;
+            color: white;
+        }
+
+        .navigation {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* إزالة الخط تحت الروابط */
+        a {
+            text-decoration: none; /* هذه السطر لإزالة الخط تحت الروابط */
+        }
+
+    </style>
+</head>
+<body lang="ar">
+    <div class="toggle-icons">
+        <i class="fas fa-moon" onclick="toggleDarkMode()"></i> <!-- أيقونة الوضع الليلي -->
+        <i class="fas fa-sun" onclick="toggleLightMode()"></i> <!-- أيقونة الوضع العادي -->
+        <i class="fas fa-language" onclick="toggleLanguage()"></i> <!-- أيقونة تغيير اللغة -->
+    </div>
+
+    <div class="container">
+        <div id="message" class="message">اختر الإجابة الصحيحة</div>
+        <img id="image" class="image" src="asse/img/signs/ا.PNG" alt="حرف">
+        <div class="options">
+            <button class="button option-button" onclick="checkAnswer('A')">أ</button>
+            <button class="button option-button" onclick="checkAnswer('B')">ب</button>
+            <button class="button option-button" onclick="checkAnswer('A')">ا</button>
+        </div>
+        <div class="navigation">
+            <a href="index.html" class="button" id="backButton">رجوع إلى البداية</a>
+            <a href="info.html" class="button" id="learnButton">تعلم لغة الإشارة</a>
+        </div>
+    </div>
+
+    <script>
+        const arabicData = [
+            { letter: 'ا', image: 'asse/img/signs/ا.PNG', options: ['أ', 'ب', 'ا'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ب', image: 'asse/img/signs/ب.png', options: ['ب', 'ت', 'ث'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ت', image: 'asse/img/signs/ت.png', options: ['ث', 'ت', 'ج'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ث', image: 'asse/img/signs/ث.png', options: ['ح', 'ث', 'خ'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ج', image: 'asse/img/signs/ج.png', options: ['ج', 'د', 'ذ'], question: 'اختر الحرف الصحيح' },
+            { letter: 'د', image: 'asse/img/signs/د.png', options: ['ذ', 'د', 'ر'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ر', image: 'asse/img/signs/ر.png', options: ['ر', 'ز', 'س'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ز', image: 'asse/img/signs/ز.png', options: ['س', 'ز', 'ش'], question: 'اختر الحرف الصحيح' },
+            { letter: 'س', image: 'asse/img/signs/س.png', options: ['ش', 'س', 'ص'], question: 'اختر الحرف الصحيح' },
+            { letter: 'ش', image: 'asse/img/signs/ش.png', options: ['ص', 'ض', 'ش'], question: 'اختر الحرف الصحيح' },
+        ];
+
+        const englishData = [
+            { letter: 'A', image: 'asse/img/eng/A.PNG', options: ['A', 'B', 'C'], question: 'Choose the correct letter' },
+            { letter: 'B', image: 'asse/img/eng/B.PNG', options: ['B', 'C', 'D'], question: 'Choose the correct letter' },
+            { letter: 'C', image: 'asse/img/eng/C.PNG', options: ['A', 'C', 'E'], question: 'Choose the correct letter' },
+            { letter: 'D', image: 'asse/img/eng/D.PNG', options: ['B', 'D', 'E'], question: 'Choose the correct letter' },
+            { letter: 'E', image: 'asse/img/eng/E.PNG', options: ['D', 'E', 'F'], question: 'Choose the correct letter' },
+        ];
+
+        let currentData = [...arabicData]; // Default to Arabic data
+        let language = 'ar'; // Default language is Arabic
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function checkAnswer(selected) {
+            const message = document.getElementById('message');
+            const correctAnswer = currentData[0].letter;
+            if (selected === correctAnswer) {
+                if (language === 'ar') {
+                    message.textContent = 'إجابة صحيحة! أحسنت!';
+                } else {
+                    message.textContent = 'Correct Answer! Well done!';
+                }
+                message.style.color = 'green';
+                currentData.shift();
+                if (currentData.length === 0) {
+                    if (language === 'ar') {
+                        message.textContent = 'لقد أكملت الاختبار! أحسنت!';
+                    } else {
+                        message.textContent = 'You completed the test! Well done!';
+                    }
+                    setTimeout(() => {
+                        currentData = [...(language === 'ar' ? arabicData : englishData)];
+                        shuffleArray(currentData);
+                        updateTest();
+                    }, 2000);
+                } else {
+                    setTimeout(updateTest, 1000);
+                }
+            } else {
+                if (language === 'ar') {
+                    message.textContent = 'خطأ! حاول مرة أخرى.';
+                } else {
+                    message.textContent = 'Wrong! Try again.';
+                }
+                message.style.color = 'red';
+            }
+        }
+
+        function updateTest() {
+            const current = currentData[0];
+            document.getElementById('image').src = current.image;
+            document.querySelectorAll('.option-button').forEach((button, index) => {
+                button.textContent = current.options[index];
+                button.setAttribute('onclick', `checkAnswer('${current.options[index]}')`);
+            });
+            document.getElementById('message').textContent = current.question;
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.add('dark-mode');
+        }
+
+        function toggleLightMode() {
+            document.body.classList.remove('dark-mode');
+        }
+
+        function toggleLanguage() {
+            language = (language === 'ar') ? 'en' : 'ar'; // Toggle language
+            currentData = (language === 'ar') ? [...arabicData] : [...englishData];
+            shuffleArray(currentData);
+            updateTest();
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const backButton = document.getElementById('backButton');
+            const learnButton = document.getElementById('learnButton');
+
+            if (language === 'en') {
+                document.getElementById('message').textContent = 'Choose the correct letter';
+                backButton.textContent = 'Back to Start';
+                learnButton.textContent = 'Learn Sign Language';
+            } else {
+                document.getElementById('message').textContent = 'اختر الإجابة الصحيحة';
+                backButton.textContent = 'رجوع إلى البداية';
+                learnButton.textContent = 'تعلم لغة الإشارة';
+            }
+        }
+
+        // Shuffle and start the test when the page loads
+        shuffleArray(currentData);
+        updateTest();
+    </script>
+</body>
+</html>

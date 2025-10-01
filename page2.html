@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مترجم لغة الإشارة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #b19cd9, #87ceeb);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #000;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #9370db, #4682b4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 60%;
+            max-width: 800px;
+            min-height: 50vh;
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .title {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .input-box {
+            width: 70%;
+            padding: 10px;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: right;
+            direction: rtl;
+            background-color: #ffffff;
+            color: #000;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .output {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            direction: rtl;
+        }
+
+        .output img {
+            height: 200px; /* الحجم الافتراضي */
+            width: 200px;  /* الحجم الافتراضي */
+        }
+
+        .output img.english {
+            height: 100px; /* حجم الأحرف الإنجليزية */
+            width: 100px;  /* حجم الأحرف الإنجليزية */
+        }
+
+        .word {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .button {
+            background: #ffffff;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #4682b4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+        }
+
+        .button:hover {
+            background: #9370db;
+            color: white;
+        }
+
+        .toggle-icons {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .toggle-icons i {
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .toggle-icons i:hover {
+            color: #9370db;
+        }
+
+        /* أوضاع Dark Mode */
+        .dark-mode {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .container {
+            background: linear-gradient(to bottom, #4b0082, #000080);
+        }
+    </style>
+</head>
+<body>
+    <div class="toggle-icons">
+        <i class="fas fa-moon" id="darkModeToggle" title="التحويل إلى الوضع الليلي"></i>
+        <i class="fas fa-sun" id="lightModeToggle" title="التحويل إلى الوضع النهاري"></i>
+        <i class="fas fa-language" id="languageToggle" title="تغيير اللغة"></i>
+    </div>
+
+    <div class="container">
+        <div class="title" id="titleText">اكتب كلمة لترجمتها إلى لغة الإشارة</div>
+        <input type="text" class="input-box" id="textInput" placeholder="اكتب كلمة..." onkeydown="checkKey(event)">
+        <div class="word" id="wordDisplay"></div>
+        <div class="output" id="output"></div>
+        <div class="button-container">
+            <a href="index.html" class="button" id="backButton">رجوع إلى البداية</a>
+            <a href="sign_to_text.html" class="button" id="convertButton">تحويل لغة الإشارة إلى نص</a>
+            <a href="info.html" class="button" id="learnButton">تعلم لغة الإشارة</a>
+        </div>
+    </div>
+
+    <script>
+        // إعداد الوضع الليلي والنهاري
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const lightModeToggle = document.getElementById("lightModeToggle");
+
+        darkModeToggle.addEventListener("click", () => {
+            document.body.classList.add("dark-mode");
+        });
+
+        lightModeToggle.addEventListener("click", () => {
+            document.body.classList.remove("dark-mode");
+        });
+
+        // إعداد تغيير اللغة
+        const languageToggle = document.getElementById("languageToggle");
+        const titleText = document.getElementById("titleText");
+        const backButton = document.getElementById("backButton");
+        const convertButton = document.getElementById("convertButton");
+        const learnButton = document.getElementById("learnButton");
+
+        let isArabic = true; // اللغة الافتراضية هي العربية
+
+        languageToggle.addEventListener("click", () => {
+            if (isArabic) {
+                titleText.textContent = "Type a word to translate it into sign language";
+                backButton.textContent = "Back to Home";
+                convertButton.textContent = "Convert Sign Language to Text";
+                learnButton.textContent = "Learn Sign Language";
+                isArabic = false;
+            } else {
+                titleText.textContent = "اكتب كلمة لترجمتها إلى لغة الإشارة";
+                backButton.textContent = "رجوع إلى البداية";
+                convertButton.textContent = "تحويل لغة الإشارة إلى نص";
+                learnButton.textContent = "تعلم لغة الإشارة";
+                isArabic = true;
+            }
+        });
+
+        function checkKey(event) {
+            if (event.key === "Enter") {
+                playSignLanguage();
+            }
+        }
+
+        function playSignLanguage() {
+            const input = document.getElementById("textInput").value.trim();
+            const outputDiv = document.getElementById("output");
+            const wordDisplay = document.getElementById("wordDisplay");
+
+            wordDisplay.textContent = input;
+            outputDiv.innerHTML = "";
+
+            const images = [];
+            for (let char of input) {
+                const img = document.createElement("img");
+                if (/[؀-ۿ]/.test(char)) {
+                    img.src = `asse/img/signs/${char}.png`;
+                } else if (/[a-zA-Z]/.test(char)) {
+                    img.src = `asse/img/eng/${char.toLowerCase()}.png`;
+                    img.classList.add("english"); // إضافة فئة الأحرف الإنجليزية
+                } else {
+                    continue;
+                }
+                img.alt = char;
+                img.style.display = "none";
+                images.push(img);
+                outputDiv.appendChild(img);
+            }
+
+            let index = 0;
+            function showNextImage() {
+                if (index > 0) images[index - 1].style.display = "none";
+                if (index < images.length) {
+                    images[index].style.display = "block";
+                    index++;
+                    setTimeout(showNextImage, 700);
+                }
+            }
+            showNextImage();
+        }
+    </script>
+</body>
+</html>
